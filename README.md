@@ -79,6 +79,7 @@ F1drivers_Dataset.csv
 - Circuit performance analysis
 - Driver career timeline
 - Live season tracking
+- Expand data through 2023 seasons and onward
 
 ## Author
 

@@ -22,16 +22,21 @@
 
 <input
     type="text"
-    id="teamSearch"
+    id="driverSearch"
     class="search-box"
-    placeholder="Search teams..."
+    placeholder="Search drivers..."
+    aria-label="Search drivers"
 >
 
 <section class="drivers-list">
 
     {% for driver in drivers %}
 
-    <a href="{{ url_for('driver_detail', driver_id=driver.name) }}" class="driver-link" data-team="{{ driver.name|lower }}>
+    <a
+        href="{{ url_for('driver_detail', driver_id=driver.name) }}"
+        class="driver-link"
+        data-search="{{ (driver.name ~ ' ' ~ driver.nationality)|lower }}"
+    >
 
         <div class="driver-card">
 
@@ -49,5 +54,50 @@
     {% endfor %}
 
 </section>
+
+<script>
+    const driverSearch = document.getElementById("driverSearch");
+    const driverLinks = Array.from(document.querySelectorAll(".driver-link"));
+    const urlParams = new URLSearchParams(window.location.search);
+
+    function applyDriverSearch(query) {
+        const normalizedQuery = query.trim().toLowerCase();
+
+        driverLinks.forEach(driverLink => {
+            const matches = driverLink.dataset.search.includes(normalizedQuery);
+            driverLink.style.display = matches ? "block" : "none";
+        });
+    }
+
+    function updateSearchQuery(query) {
+        const nextUrl = new URL(window.location.href);
+        const normalizedQuery = query.trim();
+
+        if (normalizedQuery) {
+            nextUrl.searchParams.set("q", normalizedQuery);
+        } else {
+            nextUrl.searchParams.delete("q");
+        }
+
+        window.history.replaceState({}, "", nextUrl);
+    }
+
+    if (driverSearch) {
+        const initialQuery = urlParams.get("q") || "";
+        driverSearch.value = initialQuery;
+        applyDriverSearch(initialQuery);
+
+        driverSearch.addEventListener("input", function () {
+            applyDriverSearch(this.value);
+            updateSearchQuery(this.value);
+        });
+    }
+
+    window.addEventListener("popstate", function () {
+        const query = new URLSearchParams(window.location.search).get("q") || "";
+        driverSearch.value = query;
+        applyDriverSearch(query);
+    });
+</script>
 
 {% endblock %}
