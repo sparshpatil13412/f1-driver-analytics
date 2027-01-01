@@ -2,7 +2,10 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.cluster import KMeans
 from sklearn.preprocessing import StandardScaler
-df = pd.read_csv("data/F1Drivers_Dataset.csv")
+from  pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+df = pd.read_csv(BASE_DIR / "data" / "F1Drivers_Dataset.csv")
 
 columns_to_drop = [
     "Nationality",
@@ -54,5 +57,4 @@ result = pd.DataFrame({
     "Driver": df["Driver"],
     "Group": "Group " + (df["Cluster"] + 1).astype(str)
     })
-
-result.to_csv("data/Driver_clusters.csv", index=False)
+result.to_csv(BASE_DIR / "data" / "Driver_clusters.csv", index=False)

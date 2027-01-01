@@ -2,8 +2,10 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.cluster import KMeans
 from sklearn.preprocessing import StandardScaler
+from pathlib import Path
 
-df = pd.read_csv("data/f1_teams_complete_full_names.csv")
+BASE_DIR = Path(__file__).resolve().parent.parent
+df = pd.read_csv(BASE_DIR / "data" / "f1_teams_complete_full_names.csv")
 
 df['constructor_championships'] = df['constructor_championships'].fillna(0)
 df["total_podiums"] = df["total_podiums"].fillna(0)
@@ -74,4 +76,4 @@ result = pd.DataFrame({
     "Group": "Group " + (df["Cluster"] + 1).astype(str)
     })
 
-result.to_csv("data/Team_clusters.csv", index=False)
+result.to_csv(BASE_DIR / "data" / "Team_clusters.csv", index=False)

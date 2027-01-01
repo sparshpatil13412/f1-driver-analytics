@@ -1,6 +1,7 @@
 from flask import Flask, render_template
 import pandas as pd
 from ast import literal_eval
+from comparisons import comparison_driver, comparison_team
 
 app = Flask(__name__)
 
