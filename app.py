@@ -180,20 +180,14 @@ def team_detail(team_id):
     
     return render_template('team_detail.html', team=team, group=group)
 
-
-@app.route('/champions')
-def champions():
-    return render_template('champions.html')
-
-
 @app.route('/about')
 def about():
     return render_template('about.html')
 
 
-@app.route('/explore')
+@app.route('/compare')
 def explore():
-    return render_template('explore.html')
+    return render_template('compare.html')
 
     
 if __name__ == '__main__':
